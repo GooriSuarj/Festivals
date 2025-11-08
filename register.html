@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+ <style>
+  /* register form */
+  *{
+    margin: 0;
+  }
+  .ghg{
+    background-image: url(./asset/image/login-img.jpg);
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    margin: 0;
+
+  }
+.container{
+
+  margin: 0;
+overflow-x: hidden;
+         height: 100%;
+
+   background: radial-gradient(circle at top, #d8a443, #eb6949, #933fb9);
+  opacity: 0.7;
+   background-size: 200% 200%;
+   animation: bgMove 8s ease-in-out infinite;
+ 
+ 
+ 
+}
+main {
+flex: 1 0 auto;
+}
+@keyframes bgMove {
+   0% { background-position: left top; }
+   50% { background-position: right bottom; }
+   100% { background-position: left top; }
+ }
+.container {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+     margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+.register-box {
+  position: relative;
+width: 380px;
+padding: 40px;
+border-radius: 20px;
+background: rgba(119, 88, 133, 0.5);
+box-shadow: 0 5px 7px rgb(102, 100, 100);
+backdrop-filter: blur(20px);
+color: #fff;
+}
+
+.register-box h2 {
+text-align: center;
+font-weight: 600;
+margin-bottom: 25px;
+letter-spacing: 1px;
+}
+
+.register-input {
+position: relative;
+margin-bottom: 20px;
+width: 80%;
+margin-left: 30px;
+}
+
+.register-input input {
+width: 100%;
+padding: 12px 15px;
+border: none;
+border-radius: 8px;
+background: rgba(255, 255, 255, 0.15);
+color: #fff;
+outline: none;
+font-size: 15px;
+letter-spacing: 0.5px;
+}
+
+.register-input input::placeholder {
+color: rgba(255, 255, 255, 0.7);
+}
+
+.register-btn {
+width: 80%;
+padding: 12px;
+border: none;
+border-radius: 8px;
+background: linear-gradient(45deg, #ee0979, #ff6a00);
+color: #fff;
+font-weight: 600;
+font-size: 15px;
+cursor: pointer;
+transition: 0.3s ease;
+margin-left: 40px;
+}
+
+.register-btn:hover {
+opacity: 0.9;
+transform: translateY(-2px);
+box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.register-bottom-text {
+text-align: center;
+margin-top: 18px;
+font-size: 14px;
+}
+
+.register-bottom-text a {
+color: #ee0979;
+text-decoration: none;
+font-weight: 500;
+}
+
+.register-bottom-text a:hover {
+text-decoration: underline;
+}
+ </style>
+</head>
+
+<body>
+  <div class="ghg">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+  <div class="register-box">
+    <h2>Register</h2>
+    <form>
+      <div id="mainmessage"></div>
+      <div class="register-input">
+        <input type="text" placeholder="Full Name" required id="register-name">
+        <div id="namemessage"></div>
+      </div>
+      <div class="register-input">
+        <input type="email" placeholder="Email" required id="register-email">
+        <div id="emailmessage"></div>
+      </div>
+      <div class="register-input">
+        <input type="password" placeholder="Password" style="position: relative;" required id="register-password">
+        <button type="button" onclick="showpass()"  style="position: absolute; right: 0; margin-left :30px ; bottom: 22%; background-color: transparent; border: none; color: white;" >
+          <span ><i class="fa fa-eye" id="icon" aria-hidden="true"></i></span>
+      </button>
+        <div id="passmessage"></div>
+      </div>
+      <div class="register-input">
+        <input type="password" placeholder="Confirm Password" required id="register-confirm-password">
+        <div id="confirmpassmessage"></div>
+      </div>
+      <button type="submit" class="register-btn" onclick="register()">Register</button>
+      <div class="register-bottom-text">
+        <p>Already have an account? <a href="login.HTML">Login</a></p>
+      </div>
+    </form>
+  </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</body>
+<script>
+  function register(){
+    var name = document.getElementById("register-name").value;
+    var email = document.getElementById("register-email").value;
+    var pass = document.getElementById("register-password").value;
+    var cpass = document.getElementById("register-confirm-password").value;
+    var namemessage = document.getElementById("namemessage");
+    var emailmessage = document.getElementById("emailmessage");
+    var passmessage = document.getElementById("passmessage");
+    var confirmpassmessage = document.getElementById("confirmpassmessage");
+    namemessage.textContent="";
+    emailmessage.textContent="";
+    passmessage.textContent="";
+    confirmpassmessage.textContent="";
+    mainmessage.textContent="";
+    if(name===""  && email==="" && pass==="" && cpass===""){
+      passmessage.textContent="fill your password";
+      passmessage.style.color = "white";
+      emailmessage.textContent="fill your email";
+      emailmessage.style.color = "white"
+      namemessage.textContent="fill your name";
+      namemessage.style.color = "white"
+      confirmpassmessage.textContent="Confirm your password";
+      confirmpassmessage.style.color = "white"
+
+    }
+    else if(pass.length<8){
+          passmessage.textContent="password is too weak";
+          passmessage.style.color = "white";
+        }
+        else if(pass.length>=8){
+          let special = /[@!%^&*()$#]/.test(password)
+          let capital = /[A-Z]/.test(password)
+          if(!capital || !special){
+            passmessage.textContent="password must contain atleast 1 capital and 1 special character";
+            passmessage.style.color = "white";
+          }
+        }
+        else if(cpass === pass ){
+          confirmpassmessage.textContent="does not match with password";
+          confirmpassmessage.style.color = "white";
+        }
+        else{
+              mainmessage.textContent="Register successfully"
+        mainmessage.style.color="green";
+        emailField.value="";
+        passField.value="";
+            }
+
+  }
+  function showpass(){
+    var pass = document.getElementById("register-password");
+    var icon = document.getElementById("icon");
+    if(pass.type === "password"){
+        pass.type="text";
+       icon.classList.remove("fa-eye")
+       icon.classList.add("fa-eye-slash")
+    }
+    else{
+        pass.type="password";
+        icon.classList.remove("fa-eye-slash")
+        icon.classList.add("fa-eye")
+    }
+}
+</script>
+
+</html>
